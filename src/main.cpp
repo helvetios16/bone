@@ -1,6 +1,9 @@
-#include <stdio.h>
+#include "Application.h"
 
 int main() {
-  printf("Bone\n");
+  Application app;
+  if (!app.init())
+    return 1;
+  app.run();
   return 0;
 }

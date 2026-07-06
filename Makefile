@@ -1,6 +1,6 @@
 CXX := clang++
-CXXFLAGS := -std=c++17 -O2 -Wall -Wextra -Iinclude
-LDFLAGS :=
+CXXFLAGS := -std=c++17 -O2 -Wall -Wextra -Iinclude $(shell pkg-config --cflags glfw3)
+LDFLAGS := $(shell pkg-config --libs glfw3) -framework OpenGL -framework Cocoa -framework IOKit -framework CoreVideo
 
 SRC_DIR := src
 BUILD_DIR := build
@@ -11,6 +11,9 @@ SRC := $(wildcard $(SRC_DIR)/*.cpp)
 OBJ := $(patsubst $(SRC_DIR)/%.cpp,$(BUILD_DIR)/%.o,$(SRC))
 
 all: $(BIN)
+
+run: $(BIN)
+	./$(BIN)
 
 $(BIN): $(OBJ) | $(BIN_DIR)
 	$(CXX) $(OBJ) -o $@ $(LDFLAGS)
@@ -24,4 +27,4 @@ $(BUILD_DIR) $(BIN_DIR):
 clean:
 	rm -rf $(BUILD_DIR) $(BIN_DIR)
 
-.PHONY: all clean
+.PHONY: all run clean
