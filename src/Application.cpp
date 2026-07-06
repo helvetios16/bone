@@ -1,7 +1,15 @@
 #include "Application.h"
+#include <glm/glm.hpp>
 #include <iostream>
 
 Application::~Application() {
+  // El shader y los buffers deben liberarse con el contexto GL todavia
+  // vigente, por eso se destruyen antes de glfwTerminate().
+  if (triangleVbo_)
+    glDeleteBuffers(1, &triangleVbo_);
+  if (triangleVao_)
+    glDeleteVertexArrays(1, &triangleVao_);
+  shader_.reset();
   if (window_)
     glfwDestroyWindow(window_);
   glfwTerminate();
@@ -35,6 +43,26 @@ bool Application::init() {
   glViewport(0, 0, fbWidth_, fbHeight_);
   glClearColor(0.10f, 0.11f, 0.14f, 1.0f);
 
+  try {
+    shader_ = std::make_unique<Shader>("shaders/basic.vert",
+                                       "shaders/basic.frag");
+  } catch (const std::exception &e) {
+    std::cerr << "Error creando shader: " << e.what() << std::endl;
+    return false;
+  }
+
+  float vertices[] = {
+      0.0f, 0.6f, 0.0f, -0.6f, -0.6f, 0.0f, 0.6f, -0.6f, 0.0f,
+  };
+  glGenVertexArrays(1, &triangleVao_);
+  glGenBuffers(1, &triangleVbo_);
+  glBindVertexArray(triangleVao_);
+  glBindBuffer(GL_ARRAY_BUFFER, triangleVbo_);
+  glBufferData(GL_ARRAY_BUFFER, sizeof(vertices), vertices, GL_STATIC_DRAW);
+  glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(float), nullptr);
+  glEnableVertexAttribArray(0);
+  glBindVertexArray(0);
+
   return true;
 }
 
@@ -46,7 +74,15 @@ void Application::run() {
   }
 }
 
-void Application::renderFrame() { glClear(GL_COLOR_BUFFER_BIT); }
+void Application::renderFrame() {
+  glClear(GL_COLOR_BUFFER_BIT);
+
+  shader_->use();
+  shader_->setVec3("uColor", glm::vec3(0.85f, 0.75f, 0.55f));
+  glBindVertexArray(triangleVao_);
+  glDrawArrays(GL_TRIANGLES, 0, 3);
+  glBindVertexArray(0);
+}
 
 void Application::onFramebufferSize(int width, int height) {
   fbWidth_ = width;

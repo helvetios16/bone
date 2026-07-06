@@ -1,5 +1,5 @@
 CXX := clang++
-CXXFLAGS := -std=c++17 -O2 -Wall -Wextra -Iinclude $(shell pkg-config --cflags glfw3)
+CXXFLAGS := -std=c++17 -O2 -Wall -Wextra -Iinclude $(shell pkg-config --cflags glfw3 glm)
 LDFLAGS := $(shell pkg-config --libs glfw3) -framework OpenGL -framework Cocoa -framework IOKit -framework CoreVideo
 
 SRC_DIR := src

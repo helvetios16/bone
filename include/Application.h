@@ -1,8 +1,12 @@
 #pragma once
-#include "GLPlatform.h"
+#include <memory>
 
-// Encapsula la ventana GLFW y el bucle de render. Por ahora solo limpia la
-// pantalla con un color solido; la geometria llega en fases posteriores.
+#include "GLPlatform.h"
+#include "Shader.h"
+
+// Encapsula la ventana GLFW y el bucle de render. Por ahora dibuja un
+// triangulo de color plano solo para verificar el pipeline de shaders;
+// la geometria real (voxeles) llega en fases posteriores.
 class Application {
 public:
   Application() = default;
@@ -15,6 +19,9 @@ public:
 private:
   GLFWwindow *window_ = nullptr;
   int fbWidth_ = 1280, fbHeight_ = 800;
+
+  std::unique_ptr<Shader> shader_;
+  unsigned int triangleVao_ = 0, triangleVbo_ = 0;
 
   void renderFrame();
 
