@@ -3,6 +3,7 @@
 
 #include "GLPlatform.h"
 #include "Shader.h"
+#include "VoxelVolume.h"
 
 // Encapsula la ventana GLFW y el bucle de render. Por ahora dibuja un
 // triangulo de color plano solo para verificar el pipeline de shaders;
@@ -22,6 +23,8 @@ private:
 
   std::unique_ptr<Shader> shader_;
   unsigned int triangleVao_ = 0, triangleVbo_ = 0;
+
+  VoxelVolume volume_;
 
   void renderFrame();
 

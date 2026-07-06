@@ -9,5 +9,6 @@ int main() {
   }
   printf("dims: %dx%dx%d\n", volume.width(), volume.height(), volume.depth());
   printf("voxeles activos: %zu\n", volume.countActive());
+  printf("voxeles de superficie: %zu\n", volume.surfaceVoxels().size());
   return 0;
 }

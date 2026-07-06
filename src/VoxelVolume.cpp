@@ -17,6 +17,12 @@ size_t VoxelVolume::countActive() const {
   return count;
 }
 
+bool VoxelVolume::isActive(int x, int y, int z) const {
+  if (x < 0 || y < 0 || z < 0 || x >= width_ || y >= height_ || z >= depth_)
+    return false;
+  return grid_[index(x, y, z)];
+}
+
 bool VoxelVolume::loadFromFolder(const std::string &folderPath) {
   std::vector<fs::path> files;
   for (const auto &entry : fs::directory_iterator(folderPath)) {
@@ -77,5 +83,31 @@ bool VoxelVolume::loadFromFolder(const std::string &folderPath) {
     }
   }
 
+  buildSurfaceList();
+
   return true;
+}
+
+void VoxelVolume::buildSurfaceList() {
+  surfaceVoxels_.clear();
+  static const int offsets[6][3] = {{1, 0, 0},  {-1, 0, 0}, {0, 1, 0},
+                                    {0, -1, 0}, {0, 0, 1},  {0, 0, -1}};
+  for (int z = 0; z < depth_; ++z) {
+    for (int y = 0; y < height_; ++y) {
+      for (int x = 0; x < width_; ++x) {
+        if (!grid_[index(x, y, z)])
+          continue;
+        bool exposed = false;
+        for (const auto &off : offsets) {
+          if (!isActive(x + off[0], y + off[1], z + off[2])) {
+            exposed = true;
+            break;
+          }
+        }
+        if (exposed) {
+          surfaceVoxels_.push_back({x, y, z, 1});
+        }
+      }
+    }
+  }
 }

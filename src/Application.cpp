@@ -16,6 +16,16 @@ Application::~Application() {
 }
 
 bool Application::init() {
+  if (!volume_.loadFromFolder("serie 2")) {
+    std::cerr << "No se pudo cargar el volumen" << std::endl;
+    return false;
+  }
+  std::cout << "Volumen cargado: " << volume_.width() << "x" << volume_.height()
+            << "x" << volume_.depth()
+            << " | voxeles activos: " << volume_.countActive()
+            << " | voxeles de superficie: " << volume_.surfaceVoxels().size()
+            << std::endl;
+
   if (!glfwInit()) {
     std::cerr << "No se pudo inicializar GLFW" << std::endl;
     return false;
@@ -44,8 +54,8 @@ bool Application::init() {
   glClearColor(0.10f, 0.11f, 0.14f, 1.0f);
 
   try {
-    shader_ = std::make_unique<Shader>("shaders/basic.vert",
-                                       "shaders/basic.frag");
+    shader_ =
+        std::make_unique<Shader>("shaders/basic.vert", "shaders/basic.frag");
   } catch (const std::exception &e) {
     std::cerr << "Error creando shader: " << e.what() << std::endl;
     return false;
