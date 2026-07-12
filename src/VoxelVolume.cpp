@@ -8,19 +8,14 @@
 
 namespace fs = std::filesystem;
 
-size_t VoxelVolume::countActive() const {
-  size_t count = 0;
-  for (bool active : grid_) {
-    if (active)
-      count++;
-  }
-  return count;
-}
-
 bool VoxelVolume::isActive(int x, int y, int z) const {
   if (x < 0 || y < 0 || z < 0 || x >= width_ || y >= height_ || z >= depth_)
     return false;
   return grid_[index(x, y, z)];
+}
+
+glm::vec3 VoxelVolume::centerVoxel() const {
+  return glm::vec3(width_ * 0.5f, height_ * 0.5f, depth_ * 0.5f);
 }
 
 bool VoxelVolume::loadFromFolder(const std::string &folderPath) {
@@ -85,6 +80,10 @@ bool VoxelVolume::loadFromFolder(const std::string &folderPath) {
 
   buildSurfaceList();
 
+  std::cout << "Volumen cargado: " << width_ << "x" << height_ << "x" << depth_
+            << " (" << depth_
+            << " cortes), voxeles de superficie: " << surfaceVoxels_.size()
+            << std::endl;
   return true;
 }
 
