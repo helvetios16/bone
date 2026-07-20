@@ -3,7 +3,8 @@
 #include <glm/glm.hpp>
 #include <vector>
 
-// Renderiza una malla suavizada de los voxeles usando Surface Nets ingenuo
+// Renderiza una malla de superficie de los voxeles (caras expuestas) con
+// suavizado laplaciano aplicado a los vertices.
 class VoxelRenderer {
 public:
   VoxelRenderer(const VoxelVolume &volume);

@@ -104,7 +104,7 @@ void VoxelVolume::buildSurfaceList() {
           }
         }
         if (exposed) {
-          surfaceVoxels_.push_back({x, y, z, 1});
+          surfaceVoxels_.push_back({x, y, z});
         }
       }
     }

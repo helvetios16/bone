@@ -4,18 +4,9 @@
 #include <string>
 #include <vector>
 
-// Un voxel activo (hueso). Guarda su posicion discreta en el volumen y,
-// opcionalmente, informacion adicional para mejorar la visualizacion.
+// Un voxel activo (hueso): su posicion discreta en el volumen.
 struct Voxel {
   int x, y, z;
-  uint8_t value; // 1 = hueso
-};
-
-// Instancia enviada a la GPU: solo lo minimo por voxel (posicion en espacio
-// de mundo, ya centrada y escalada). Mantiene el buffer de instancias liviano
-// para volumenes de varios millones de voxeles.
-struct VoxelInstance {
-  glm::vec3 position;
 };
 
 class VoxelVolume {
@@ -30,9 +21,9 @@ public:
 
   bool isActive(int x, int y, int z) const;
 
-  // Lista de voxeles activos que tienen al menos una cara expuesta al aire
-  // (o al borde del volumen). Evita instanciar voxeles totalmente internos,
-  // que nunca serian visibles, reduciendo drasticamente el numero de cubos.
+  // Lista de voxeles activos con al menos una cara expuesta al aire (o al
+  // borde del volumen). Solo estos aportan geometria a la malla de superficie;
+  // los voxeles totalmente internos nunca serian visibles y se omiten.
   const std::vector<Voxel> &surfaceVoxels() const { return surfaceVoxels_; }
 
   // Centro del volumen en coordenadas de voxel, util para centrar la camara.

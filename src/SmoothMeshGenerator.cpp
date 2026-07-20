@@ -15,7 +15,6 @@ void SmoothMeshGenerator::generate(const VoxelVolume& volume,
 
     int W = volume.width();
     int H = volume.height();
-    int D = volume.depth();
 
     // To merge identical vertices, we map their grid coordinates to the vertex index.
     std::unordered_map<size_t, unsigned int> vertexMap;
