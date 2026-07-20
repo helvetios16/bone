@@ -117,11 +117,11 @@ bool Application::init() {
     std::cerr << "Error creando shader: " << e.what() << std::endl;
     return false;
   }
-  renderer_ = std::make_unique<VoxelRenderer>(volume_.surfaceVoxels());
+  renderer_ = std::make_unique<VoxelRenderer>(volume_);
 
   printControls();
-  std::cout << "Instancias renderizadas (voxeles de superficie): "
-            << renderer_->instanceCount() << std::endl;
+  std::cout << "Indices renderizados: "
+            << renderer_->getIndexCount() << std::endl;
   return true;
 }
 
