@@ -4,9 +4,11 @@
 #include <string>
 #include <vector>
 
-// Un voxel activo (hueso): su posicion discreta en el volumen.
+// Un voxel activo (hueso): su posicion discreta en el volumen y su valor
+// (1 = hueso; solo se almacenan voxeles activos, el aire nunca se guarda).
 struct Voxel {
   int x, y, z;
+  uint8_t value;
 };
 
 class VoxelVolume {
